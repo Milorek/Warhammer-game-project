@@ -1,0 +1,9 @@
+/config/db.php
+/config.db.config.php
+node_modules/
+*.log
+
+.env
+
+*.sql
+/backups/
