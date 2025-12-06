@@ -11,8 +11,7 @@ function isUserLoggedIn() {
 
 function hasPermission($required_role_id) {
     if (!isUserLoggedIn()) {
-        header('Location: login.php');
-        exit;
+        return false;
     }
 
     return $_SESSION['rights_group_id'] <= $required_role_id;
@@ -22,5 +21,8 @@ function hasPermission($required_role_id) {
 $currentUserId = null;
 if (isUserLoggedIn()) {
     $currentUserId = $_SESSION['user_id'];
+    echo "<h2>STATUS SESJI</h2>";
+    var_dump($_SESSION); 
+    echo "<hr>";
 }
 ?>

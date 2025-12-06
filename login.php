@@ -51,7 +51,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="password">Hasło:</label>
         <input type="password" id="password" name="password" required><br><br> 
         
-        <button type="submit">Zaloguj</button>
+        <button type="submit">Zaloguj</button><br>
     </form>
+    <label for="register">Nie masz jeszcze konta?</label><br>
+    <a href="register.php">Dołącz teraz</a>
 </body>
 </html>
