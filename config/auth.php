@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+define('STATUS_PENDING_DELETE', 1);
 define('ROLE_ADMIN', 1);
 define('ROLE_MODERATOR', 2);
 define('ROLE_PLAYER', 3);

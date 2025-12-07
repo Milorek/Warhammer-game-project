@@ -22,11 +22,20 @@ try {
             JOIN users u ON c.ID_User = u.ID_User
             JOIN races r ON c.ID_Race = r.ID_Race
             JOIN professions p ON c.ID_Profession = p.ID_Profession
+
+            LEFT JOIN character_statuses cs ON c.ID_Character = cs.ID_Character
+
             WHERE c.ID_User = :user_id
+
+            AND (cs.ID_Status IS NULL OR cs.ID_Status != :status_deleted) 
+
             ORDER BY c.Name DESC";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute(['user_id'=>$userId]);
+    $stmt->execute([
+        'user_id'=>$userId,
+        'status_deleted' => STATUS_PENDING_DELETE
+    ]);
     $characters = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -57,7 +66,7 @@ try {
                     <th>Imię</th>
                     <th>Rasa</th>
                     <th>Profesja</th>
-                    <th>
+                    <th>Akcje</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,7 +75,11 @@ try {
                         <td><?= htmlspecialchars($char['Name']) ?></td>
                         <td><?= htmlspecialchars($char['RaceName']) ?></td>
                         <td><?= htmlspecialchars($char['ProfessionName']) ?></td>
-                        <td><button>GRAJ</button>
+                        <td>
+                            <a href="game.php?id=<?= $char['ID_Character'] ?>">Graj</a> |
+                            <a href="delete_character.php?id=<?= $char['ID_Character'] ?>"
+                                onclick="return confirm('Czy na pewno chcesz usunąć tę postać?');">Usuń</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

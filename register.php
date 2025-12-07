@@ -1,4 +1,5 @@
 <?php 
+session_start();
 require_once 'config/db.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -41,6 +42,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
 
                 $message = "Rejestracja udana! Możesz się teraz zalogować.";
+                $newUserId = $pdo->lastInsertId();
+
+                $_SESSION['logged_in'] = true;
+                $_SESSION['user_id'] = $newUserId;
                 header('Location: view_characters.php');
                 
             }catch (PDOException $e) {
