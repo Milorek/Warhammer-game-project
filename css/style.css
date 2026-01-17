@@ -1,0 +1,87 @@
+/* Główne tło - mroczny klimat */
+.login-page {
+    background: radial-gradient(circle, #7a6969 0%, #271919 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Almendra', serif;
+}
+
+/* Pergamin */
+.parchment-container {
+    background: #d7c4a3;
+    background-image: url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+    padding: 40px;
+    border: 10px solid #3e2723;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: #3e2723;
+}
+
+/* Nagłówki */
+.game-header h1 {
+    font-family: 'MedievalSharp', cursive;
+    color: #7a0000;
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.divider {
+    height: 2px;
+    background: #3e2723;
+    margin: 10px auto;
+    width: 60%;
+}
+
+/* Pola wejściowe */
+.input-field {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.input-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #3e2723;
+    font-family: 'Almendra', serif;
+    font-size: 1.1rem;
+    padding: 8px 0;
+}
+
+/* Przycisk */
+.stamped-button {
+    background: #3e2723;
+    color: #d7c4a3;
+    border: none;
+    padding: 12px 30px;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.stamped-button:hover {
+    background: #7a0000;
+}
+
+/* Błędy */
+.error-msg {
+    color: #7a0000;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border: 1px dashed #7a0000;
+    padding: 5px;
+}

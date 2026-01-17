@@ -7,3 +7,6 @@ node_modules/
 
 
 /backups/
+
+db_data/
+.DS_Store

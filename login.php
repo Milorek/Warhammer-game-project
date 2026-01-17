@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'config/auth.php';
 require_once 'config/db.php';
 
 
@@ -22,7 +22,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = $user['ID_User'];
             $_SESSION['rights_group_id'] = $user['ID_Rights_Group'];
 
-            header('Location: view_characters.php');
+            header('Location: dashboard.php');
             exit;
         }else {
             $error = "Nieprawidłowy email lub hasło.";
@@ -37,23 +37,42 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Logowanie</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warhammer RPG - Logowanie</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <?php if (!empty($error)): ?>
-        <p style="color: red;"><?php echo $error; ?></p>
-    <?php endif; ?>
+<body class="login-page">
+    <div class="parchement-container">
+        <header class="game-header">
+            <h1>WARHAMMMER</h1>
+            <div class="diver"></div>
+            <h2>Grim & Perilous Adventure</h2>
+        </header>
 
-    <form action="" method="POST">
-        <label for="email">Login (Email):</label>
-        <input type="text" id="email" name="email" required><br><br>
+        <?php if (!empty($error)): ?>
+            <div class="error-msg"><?php echo $error; ?></div>
+        <?php endif; ?>
+
+        <form action="" method="POST" class="login-form">
+            <div class="input-field">
+                <label for="email">Login (Email):</label>
+                <input type="email" id="email" name="email" required>
+            </div>
         
-        <label for="password">Hasło:</label>
-        <input type="password" id="password" name="password" required><br><br> 
+            <div class="input-field">
+                <label for="password">Hasło:</label>
+                <input type="password" id="password" name="password" required> 
+            </div>
+            
+            <button type="submit" class="stamped-button">Zaloguj</button><br>
+        </form>
         
-        <button type="submit">Zaloguj</button><br>
-    </form>
-    <label for="register">Nie masz jeszcze konta?</label><br>
-    <a href="register.php">Dołącz teraz</a>
+        <div class="login-footer">
+            <p>Nie masz jeszcze konta?</p>
+            <a href="register.php">Dołącz teraz</a>
+        </div>
+    </div>
+   
 </body>
 </html>

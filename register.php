@@ -1,6 +1,7 @@
 <?php 
 session_start();
 require_once 'config/db.php';
+$message = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email']);
@@ -21,7 +22,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $exists = $stmt->fetchColumn();
 
         if ($exists > 0) {
-            $message = "Ten emial jest już w uzyciu!";
+            $message = "Ten email jest już w użyciu!";
         }else {
 
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
@@ -41,12 +42,18 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'last_login' => $currentDate
                 ]);
 
-                $message = "Rejestracja udana! Możesz się teraz zalogować.";
                 $newUserId = $pdo->lastInsertId();
+
+                $sql_rights = "SELECT ID_Rights_Group FROM users WHERE ID_User = :user_id";
+                $stmt_rights = $pdo->prepare($sql_rights);
+                $stmt_rights->execute(['user_id' => $newUserId]);
+                $rightGroupId = $stmt_rights->fetchColumn();
 
                 $_SESSION['logged_in'] = true;
                 $_SESSION['user_id'] = $newUserId;
-                header('Location: view_characters.php');
+                $_SESSION['rights_group_id'] = $rightGroupId;
+                $message = "Rejestracja udana! Witaj w grze.";
+                header('Location: dashboard.php');
                 
             }catch (PDOException $e) {
                 $message = "Błąd serwera: ". $e->getMessage();
@@ -63,24 +70,22 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Rejestracja</title>
 </head>
 <body>
-    <?php if(!empty($message)): ?>
-        <p><?php echo $message; ?></p>
-    <?php endif; ?>
-    
+    <?php require_once 'config/helpers.php'; ?> 
+    <?php displayMessage($message); ?>
     <form method="POST">
         <label for="name">Nazwa urzytkownika:</label>
-        <input type="text" id="name" name="name" require><br><br>
+        <input type="text" id="name" name="name" required><br><br>
 
         <label for="email">Email:</label>
-        <input type="text" id="email" name="email" require><br><br>
+        <input type="text" id="email" name="email" required><br><br>
 
         <label for="password">Hasło:</label>
-        <input type="password" id="password" name="password" require><br><br>
+        <input type="password" id="password" name="password" required><br><br>
 
         <label for="password_confirm">Potwierdź hasło</label>
-        <input type="password" id="password_confirm" name="password_confirm" require><br><br>
+        <input type="password" id="password_confirm" name="password_confirm" required><br><br>
 
-        <button type="submit">Zaloguj</button>
+        <button type="submit">Zarejesturj się</button>
     </form>
 </body>
 </html>
