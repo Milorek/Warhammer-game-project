@@ -22,6 +22,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = $user['ID_User'];
             $_SESSION['rights_group_id'] = $user['ID_Rights_Group'];
 
+            $stmt_dateUpdate = $pdo->prepare("UPDATE users SET Last_login = NOW()
+                                                WHERE ID_User = :user_id");
+            
+            $stmt_dateUpdate->execute(['user_id' => $_SESSION['user_id']]);
+
             header('Location: dashboard.php');
             exit;
         }else {

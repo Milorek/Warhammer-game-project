@@ -27,19 +27,16 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-            $currentDate = date('Y-m-d');
 
             try {
                 $sql = "INSERT INTO users (Name, Email, Hashed_password, Register_date, Last_login)
-                        VALUES (:name, :email, :pass, :reg_date, :last_login)";
+                        VALUES (:name, :email, :pass, NOW(), NOW())";
 
                 $insertStmt = $pdo->prepare($sql);
                 $insertStmt->execute([
                     'name' => $name,
                     'email' => $email,
-                    'pass' => $hashed_password,
-                    'reg_date' => $currentDate,
-                    'last_login' => $currentDate
+                    'pass' => $hashed_password
                 ]);
 
                 $newUserId = $pdo->lastInsertId();

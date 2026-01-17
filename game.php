@@ -49,7 +49,7 @@ if(!in_array($tab,$allowed_tabs)) $tab = 'arena';
             <a href="?tab=equipment" class="<?= $tab == 'equipment' ? 'active' : '' ?>">Ekwipunek</a>
             <a href="?tab=shop" class="<?= $tab == 'shop' ? 'active' : '' ?>">Sklep</a>
             <a href="?tab=character" class="<?= $tab == 'character' ? 'active' : '' ?>">Postać</a>
-            <a href="view_characters.php" class="exit-btn">Wyjdź</a>
+            <a href="dashboard.php?tab=view_characters" class="exit-btn">Wyjdź</a>
         </nav>
     </header>
     <div class="main-content">
