@@ -74,44 +74,47 @@ try {
 }
 
 ?>
-
-<section class="characters_module">
-    <h2>Twoje Postaci</h2>
-    <p class="subtitle">Wybierz bahatera, który stawi czoła mrokom Starego Świata.</p>
+<section class="inn-notice-board">
+    <h2>Tablica Ogłoszeń</h2>
+    <p class="subtitle">Wybierz śmiałka, który wyruszy w nieznane...</p>
     
-    <?php if (count($characters) > 0): ?>
-        <div class="characters-list">
-            <?php foreach ($characters as $char): ?>
-                <div class="character-card">
-                    <div class="char-details">
-                        <span class="char-name"><?= htmlspecialchars($char['Name']) ?></span>
-                        <span class="char-meta"><?= htmlspecialchars($char['RaceName']) ?> | <?= htmlspecialchars($char['ProfessionName']) ?></span>
-                    </div>
+    <div class="board-grid">
+        <?php foreach ($characters as $char): ?>
+            <div class="notice-poster">
+                <div class="poster-nail"></div>
+                <div class="poster-content">
+                    <span class="poster-wanted">POSZUKIWANY</span>
+                    <h3 class="poster-name"><?= htmlspecialchars($char['Name']) ?></h3>
+                    <div class="poster-divider"></div>
+                    <span class="poster-details">
+                        <strong>Rasa:</strong> <?= htmlspecialchars($char['RaceName']) ?><br>
+                        <strong>Profesja:</strong> <?= htmlspecialchars($char['ProfessionName']) ?>
+                    </span>
                     
-                    <div class="char-actions">
-                        <form method="POST" action="dashboard.php?tab=view_characters" style="display:inline;">
+                    <div class="poster-actions">
+                        <form method="POST" action="dashboard.php?tab=view_characters">
                             <input type="hidden" name="character_id" value="<?= $char['ID_Character'] ?>">
                             <input type="hidden" name="action" value="play">
-                            <button type="submit" class="btn-play">Graj</button>
+                            <button type="submit" class="btn-parchment">Wyrusz</button>
                         </form>
-
-                        <form method="POST" action="dashboard.php?tab=view_characters" style="display:inline;" 
-                              onsubmit="return confirm('Czy na pewno chcesz usunąć tę postać?');">
+                        
+                        <form method="POST" action="dashboard.php?tab=view_characters" 
+                              onsubmit="return confirm('Czy na pewno chcesz porzucić tego bohatera?');">
                             <input type="hidden" name="character_id" value="<?= $char['ID_Character'] ?>">
                             <input type="hidden" name="action" value="delete">
-                            <button type="submit" class="btn-delete">Usuń</button>
+                            <button type="submit" class="btn-burn">Porzuć</button>
                         </form>
                     </div>
                 </div>
-            <?php endforeach; ?>
-        </div>
-    <?php else: ?>
-        <div class="empty-state">
-            <p>Nie posiadasz jeszcze żadnego bohatera.</p>
-        </div>
-    <?php endif; ?>
-
-    <div class="module-footer">
-        <a href="dashboard.php?tab=create_character" class="btn-addChar">Stwórz nową postać</a>
+            </div>
+        <?php endforeach; ?>
     </div>
+
+    
+    <?php if (count($characters) < 3): ?>
+        <div class="create-char-container">
+            <a href="dashboard.php?tab=create_character" class="btn-create-char">Stwórz postać</a>
+        </div>
+    <?php endif;?>
+    
 </section>

@@ -1,0 +1,496 @@
+    /* --- RESET I PODSTAWA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.dashboard-page {
+    background-color: #0d0c0b; /* Bardzo głęboka czerń */
+    background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png'); /* Tekstura skóry */
+    color: #d1c7b7; /* Wyblakły pergaminowy kolor tekstu */
+    font-family: 'Segoe UI', 'Georgia', serif;
+    line-height: 1.6;
+}
+
+/* --- KONTENER GŁÓWNY --- */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(20, 18, 15, 0.95);
+    border: 2px solid #3d352a;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
+}
+
+/* --- NAGŁÓWEK --- */
+.dashboard-header {
+    text-align: center;
+    border-bottom: 2px solid #5a4a3a;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5em;
+    color: #aa9161; /* Stare złoto */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* --- NAWIGACJA (MENU) --- */
+.dashbord-menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dashbord-menu a {
+    text-decoration: none;
+    color: #8c7d6b;
+    padding: 10px 20px;
+    border: 1px solid #3d352a;
+    background: #1a1713;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.dashbord-menu a:hover, 
+.dashbord-menu a.active {
+    color: #e2d1b3;
+    background: #3d352a;
+    border-color: #aa9161;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* --- KARTY POSTACI (DLA view_characters.php) --- */
+.character-card {
+    background: linear-gradient(145deg, #1e1b17, #141210);
+    border: 1px solid #3d352a;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.character-card:hover {
+    transform: translateX(10px);
+    border-color: #5a4a3a;
+    background: #1e1b17;
+}
+
+.char-name {
+    font-size: 1.4em;
+    color: #aa9161;
+    display: block;
+}
+
+.char-meta {
+    font-size: 0.85em;
+    color: #7a6e5d;
+    font-style: italic;
+}
+
+/* --- PRZYCISKI --- */
+button, .stamped-button, .btn-play {
+    background: #5a1a1a; /* Krwawa czerwień */
+    color: #f1e1c1;
+    border: 1px solid #3d1010;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover, .btn-play:hover {
+    background: #800000;
+    border-color: #aa9161;
+}
+
+.btn-delete {
+    background: #2a2a2a;
+    color: #888;
+    border: 1px solid #444;
+}
+
+.btn-delete:hover {
+    background: #4a0000;
+    color: white;
+}
+
+/* --- MODUŁ TWORZENIA (DLA create_character.php) --- */
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aa9161;
+    font-weight: bold;
+}
+
+.input-field input, .input-field select {
+    width: 100%;
+    padding: 12px;
+    background: #0d0c0b;
+    border: 1px solid #3d352a;
+    color: #d1c7b7;
+    margin-bottom: 20px;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: #aa9161;
+    box-shadow: 0 0 5px rgba(170, 145, 97, 0.5);
+}
+
+/* --- STOPKA --- */
+.dashboard-footer {
+    margin-top: 40px;
+    text-align: center;
+    border-top: 1px solid #3d352a;
+    padding-top: 20px;
+}
+
+.logout-link {
+    color: #7a6e5d;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.logout-link:hover {
+    color: #aa9161;
+    text-decoration: underline;
+}
+/* --- TABLICA OGŁOSZEŃ --- */
+.inn-notice-board {
+    background: #2a1b0a url('https://www.transparenttextures.com/patterns/wood-pattern.png'); /* Ciemne drewno */
+    padding: 40px;
+    border: 15px solid #1a0f05;
+    border-image: url('https://www.transparenttextures.com/patterns/dark-wood.png') 30 stretch;
+    box-shadow: inset 0 0 50px #000;
+    min-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    align-items: start;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+/* --- POJEDYNCZY AFISZ --- */
+.notice-poster {
+    background: #e4d5b7; /* Kolor starego papieru */
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    padding: 20px;
+    position: relative;
+    color: #3e2b1c;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    min-height: 280px;
+    border: 1px solid #c4b597;
+}
+
+/* Lekkie skrzywienie co drugiego afisza */
+.notice-poster:nth-child(even) { transform: rotate(2deg); }
+.notice-poster:nth-child(odd) { transform: rotate(-1.5deg); }
+
+.notice-poster:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+}
+
+/* Gwoźdź trzymający afisz */
+.poster-nail {
+    width: 12px;
+    height: 12px;
+    background: #444;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 1px 1px 2px #000;
+}
+
+/* TREŚĆ AFISZA */
+.poster-wanted {
+    display: block;
+    text-align: center;
+    font-size: 0.7em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #3e2b1c;
+    margin-bottom: 10px;
+}
+
+.poster-name {
+    font-family: 'Georgia', serif;
+    text-align: center;
+    font-size: 1.6em;
+    margin: 10px 0;
+    text-transform: uppercase;
+}
+
+.poster-divider {
+    height: 2px;
+    background: #3e2b1c;
+    margin: 10px auto;
+    width: 60%;
+}
+
+.poster-details {
+    display: block;
+    font-size: 0.9em;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* PRZYCISKI NA AFISZU */
+.poster-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-parchment {
+    background: #3e2b1c;
+    color: #e4d5b7;
+    border: none;
+    padding: 8px;
+    font-size: 0.8em;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-parchment:hover {
+    background: #5c402a;
+}
+
+
+
+.btn-create-char {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    background: #3e2b1c;
+    color: #e4d5b7;
+    border: none;
+    padding: 8px;
+    font-size: 0.8em;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-create-char {
+    text-decoration: none;
+    background: #5c402a;
+}
+
+.create-char-container {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+
+.btn-burn {
+    background: transparent;
+    color: #8b0000;
+    border: 1px solid #8b0000;
+    font-size: 0.7em;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.btn-burn:hover {
+    background: #8b0000;
+    color: white;
+}
+
+
+.mod-table-container {
+    background: rgba(10, 10, 10, 0.8);
+    padding: 20px;
+    border: 1px solid #3d352a;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.mod-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #d1c7b7;
+}
+
+.mod-table th {
+    text-align: left;
+    border-bottom: 2px solid #aa9161;
+    color: #aa9161;
+    padding: 10px;
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+.mod-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #2a251f;
+}
+
+.mod-table tr:hover {
+    background: rgba(170, 145, 97, 0.05);
+}
+
+.player-name {
+    font-weight: bold;
+    color: #e2d1b3;
+}
+
+.char-list {
+    color: #8c7d6b;
+    max-width: 300px;
+}
+
+.text-center { text-align: center; }
+
+/* Sub-menu moderatora */
+.mod-submenu {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #3d352a;
+    padding-bottom: 10px;
+}
+
+.mod-submenu a {
+    padding: 8px 15px;
+    background: #1a1713;
+    color: #8c7d6b;
+    text-decoration: none;
+    font-size: 0.85em;
+    border: 1px solid #3d352a;
+}
+
+.mod-submenu a.active {
+    background: #aa9161;
+    color: #1a1713;
+    font-weight: bold;
+}
+
+/* Statystyki podsumowania */
+.mod-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: #1a1713;
+    padding: 20px;
+    border: 1px solid #aa9161;
+    text-align: center;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+}
+
+.summary-card h3 {
+    font-size: 0.9em;
+    color: #8c7d6b;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 2.2em;
+    color: #aa9161;
+    font-weight: bold;
+}
+
+.mod-table th a {
+    color: #aa9161;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+.mod-table th a:hover {
+    color: #e2d1b3;
+}
+
+.mod-search-bar {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #1a1713;
+    border: 1px solid #3d352a;
+}
+
+.mod-search-bar form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mod-search-bar select, .mod-search-bar input {
+    background: #0d0c0b;
+    border: 1px solid #3d352a;
+    color: #d1c7b7;
+    padding: 8px;
+}
+
+.mod-search-bar input:focus {
+    border-color: #aa9161;
+    outline: none;
+}
+/* Dodaj lub zaktualizuj te style w dashboard_style.css */
+.dashboard-header {
+    position: relative; /* Umożliwia pozycjonowanie elementów wewnątrz */
+    text-align: center;
+    border-bottom: 2px solid #5a4a3a;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.logout-link-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #7a6e5d;
+    text-decoration: none;
+    font-size: 0.8em;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.logout-link-top:hover {
+    color: #aa9161;
+    border-color: #aa9161;
+    background: rgba(170, 145, 97, 0.1);
+}
+
+.status-locked {
+    color: #7a6e5d;
+    font-size: 0.85em;
+    font-style: italic;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+.btn-small.delete:hover {
+    background: #800000;
+    color: white;
+}

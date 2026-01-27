@@ -1,21 +1,267 @@
-body { background: #121212; color: #e0e0e0; font-family: serif; margin: 0; overflow: hidden; }
-
-.game-wrapper { display: flex; flex-direction: column; height: 100vh; }
-
-.game-header { 
-    background: #1a0000; border-bottom: 2px solid #4a0000; 
-    padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; 
+/* --- Baza i Kolory --- */
+:root {
+    --bg-dark: #0a0908;
+    --panel-bg: #1a1612;
+    --accent: #aa9161;
+    --text-color: #d1c7b7;
+    --border-style: 2px solid #3d352a;
 }
 
-.main-content { display: grid; grid-template-columns: 250px 1fr 300px; flex-grow: 1; overflow: hidden; }
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    font-family: 'Segoe UI', serif;
+    margin: 0;
+    overflow: hidden; /* Zapobiega scrollowaniu całej strony */
+}
 
-/* Kolumny boczna i środkowa */
-.game-logs, .game-chat { background: #181818; padding: 10px; border: 1px solid #222; display: flex; flex-direction: column; }
-.game-action { background: #202020; padding: 20px; overflow-y: auto; border-left: 1px solid #333; border-right: 1px solid #333; }
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
 
-#log-container, #chat-messages { flex-grow: 1; background: #0a0a0a; padding: 10px; border-radius: 5px; font-size: 0.9em; overflow-y: auto; }
+/* --- Nagłówek --- */
+.game-header {
+    background: #14110e;
+    border-bottom: var(--border-style);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    
+}
 
-.log-entry.system { color: #aaa; font-style: italic; }
-.game-menu a { color: gold; text-decoration: none; margin-left: 15px; padding: 5px 10px; border: 1px solid transparent; }
-.game-menu a.active { border: 1px solid gold; border-radius: 3px; }
-.exit-btn { color: #ff4444 !important; }
+
+.game-menu a {
+    color: #8c7d6b;
+    text-decoration: none;
+    padding: 5px 15px;
+    margin-right: 10px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    border: 1px solid transparent;
+}
+
+.game-menu a.active {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    background: rgba(170, 145, 97, 0.1);
+}
+
+/* --- Układ Dwu-kolumnowy --- */
+.game-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.main-column {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    border-right: var(--border-style);
+    background: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+}
+
+.side-column {
+    flex: 1;
+    min-width: 280px;
+    background: var(--panel-bg);
+    padding: 20px;
+}
+
+/* --- Sekcja Akcji --- */
+.game-action {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* --- Chat --- */
+.game-chat {
+    height: 250px;
+    background: #0d0b09;
+    border-top: var(--border-style);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background: #1a1612;
+    padding: 5px 15px;
+    font-size: 0.8em;
+    color: var(--accent);
+    border-bottom: 1px solid #333;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.9em;
+    overflow-y: scroll;
+}
+
+.system-msg { color: #5a8fb9; font-weight: bold; }
+
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    background: #14110e;
+}
+
+.chat-input-area input {
+    flex: 1;
+    background: #000;
+    border: 1px solid #444;
+    color: white;
+    padding: 8px;
+}
+
+/* --- Karta Postaci (Sidebar) --- */
+.char-mini-card {
+    text-align: center;
+}
+
+.portrait-placeholder {
+    width: 100px;
+    height: 100px;
+    background: #2a241e;
+    border: 2px solid var(--accent);
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    color: var(--accent);
+}
+
+.hp-bar-outer {
+    width: 100%;
+    height: 12px;
+    background: #331111;
+    border: 1px solid #555;
+    margin-top: 5px;
+}
+
+.hp-bar-inner {
+    height: 100%;
+    background: linear-gradient(to right, #800000, #ff0000);
+}
+
+.quick-inv {
+    text-align: left;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed #444;
+}
+
+.quick-inv ul { list-style: none; padding: 0; }
+.quick-inv li { margin-bottom: 5px; font-size: 0.9em; }
+
+.btn-small {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 0.8em;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 5px 10px;
+}
+
+/* --- character.php: Statystyki --- */
+.warhammer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.warhammer-table th, .warhammer-table td {
+    border: 1px solid var(--accent);
+    padding: 10px;
+    text-align: center;
+}
+
+.warhammer-table th {
+    background: #2a241e;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+.warhammer-table td {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* --- arena.php: Przycisk walki --- */
+.btn-battle-join {
+    background: #800000;
+    color: #fff;
+    border: 2px solid var(--accent);
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+    display: block;
+    margin: 20px auto;
+}
+
+.btn-battle-join:hover {
+    background: #a00000;
+    box-shadow: 0 0 15px rgba(170, 145, 97, 0.5);
+}
+
+.status-waiting {
+    text-align: center;
+    padding: 40px;
+    background: rgba(170, 145, 97, 0.05);
+    border: 1px dashed var(--accent);
+}
+
+.arena-choices {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 30px;
+}
+
+.choice-box {
+    flex: 1;
+    background: rgba(40, 30, 20, 0.4);
+    padding: 20px;
+    border: 1px solid #444;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.divider-ornament {
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font-weight: bold;
+    font-style: italic;
+}
+
+.gold-status {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 8px;
+    border-radius: 4px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.quick-inv h4 {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.8em;
+    border-bottom: 1px solid #3d352a;
+    margin-bottom: 8px;
+    margin-top: 15px;
+}

@@ -1,45 +1,96 @@
 <?php
 
-$stmt_races = $pdo->query("SELECT ID_Race, Name FROM races ORDER BY Name");
+$stmt_races = $pdo->query("SELECT ID_Race, Name, Description FROM races ORDER BY Name");
 $races = $stmt_races->fetchAll();
 
-$stmt_professions = $pdo->query("SELECT ID_Profession, Name FROM professions ORDER BY Name");
-$professions = $stmt_professions->fetchAll();
+// Przygotowanie opisów dla JS
+$raceDescriptions = json_encode(array_column($races, 'Description', 'ID_Race'));
 
 ?>
 
 <section class="create-character-module">
-    <h2>Stwórz Nowego Bohatera</h2>
+    <h2>Krok 1: Wybierz Rasę</h2>
     
-    <?php if (isset($errorMessage)): ?>
-        <p style="color: red;"><?= $errorMessage ?></p>
-    <?php endif; ?>
+    <div class="input-field">
+        <label for="race-select">Rasa:</label>
+        <select id="race-select" onchange="updateRaceView()">
+            <option value="" disabled selected>-- Wybierz rasę --</option>
+            <?php foreach ($races as $race): ?>
+                <option value="<?= $race['ID_Race'] ?>"><?= htmlspecialchars($race['Name']) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
 
-    <form method="POST" action="dashboard.php?tab=create_character" class="game-form">
-        <div class="input-field">
-            <label for="name">Imię Bohatera:</label>
-            <input type="text" id="name" name="charName" required>
+    <div id="race-description-box" class="description-box" style="display: none;">
+        <h4>O wybranej rasie:</h4>
+        <p id="race-description-text"></p>
+        
+        <div class="btn-container">
+            <a href="#" id="next-step-btn" class="stamped-button">Wybierz tę rasę</a>
         </div>
-
-        <div class="input-field">
-            <label for="race">Rasa:</label>
-            <select id="race" name="raceId" required>
-                <?php foreach ($races as $race): ?>
-                    <option value="<?= $race['ID_Race'] ?>"><?= htmlspecialchars($race['Name']) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-
-        <div class="input-field">
-            <label for="profession">Profesja:</label>
-            <select id="profession" name="professionId" required>
-                <?php foreach ($professions as $profession): ?>
-                    <option value="<?= $profession['ID_Profession'] ?>"><?= htmlspecialchars($profession['Name']) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-
-        <button type="submit" class="stamped-button">Tchnij życie w bohatera</button>
-        <a href="?tab=view_characters" class="btn-cancel">Powrót</a>
-    </form>
+    </div>
 </section>
+
+<script>
+    const raceData = <?= $raceDescriptions ?>;
+
+    function updateRaceView() {
+        const select = document.getElementById('race-select');
+        const box = document.getElementById('race-description-box');
+        const text = document.getElementById('race-description-text');
+        const btn = document.getElementById('next-step-btn');
+        
+        const selectedId = select.value;
+
+        if (raceData[selectedId]) {
+            text.textContent = raceData[selectedId];
+            box.style.display = 'block';
+            // Aktualizujemy link, aby zawierał ID rasy
+            btn.href = `dashboard.php?tab=create_character_professions&race_id=${selectedId}`;
+        } else {
+            box.style.display = 'none';
+        }
+    }
+</script>
+
+<style>
+    .description-box {
+        background: rgba(40, 30, 20, 0.8);
+        border: 1px solid #d4af37;
+        padding: 20px; /* Zwiększono padding dla lepszej czytelności */
+        margin: 20px 0;
+        border-radius: 5px;
+        color: #f0e68c;
+        font-style: italic;
+        line-height: 1.5;
+        box-shadow: inset 0 0 10px #000;
+        display: flex; /* Użycie flexbox dla pionowego układu */
+        flex-direction: column;
+    }
+
+    #race-description-text {
+        margin-bottom: 20px; /* Zapewnia odstęp pod tekstem opisu */
+    }
+
+    .btn-container {
+        display: flex;
+        justify-content: center; /* Środkuje przycisk pod opisem */
+        margin-top: 10px;
+    }
+
+    .stamped-button {
+        display: inline-block;
+        text-decoration: none;
+        /* Klasa stamped-button powinna dziedziczyć kolory z Twojego głównego CSS */
+    }
+
+    .description-box h4 {
+        margin-top: 0;
+        color: #d4af37;
+        text-transform: uppercase;
+        font-size: 0.9em;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+</style>
